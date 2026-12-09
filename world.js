@@ -45,35 +45,8 @@ const coarse = matchMedia('(pointer:coarse)').matches;
 const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
 
 /* ---------------- paradas da jornada (funciona com ou sem 3D) ---------------- */
-const stops = ['inicio', 'pratica', 'trabalhos', 'sobre', 'contato'].map(id => document.getElementById(id));
-const railLinks = $$('.rail a');
-function updateRail(){
-  const probe = scrollY + innerHeight * .5;
-  let cur = 0;
-  stops.forEach((s, i) => { if (s && s.offsetTop - innerHeight * .2 <= probe) cur = i; });
-  railLinks.forEach((a, i) => i === cur ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current'));
-}
-addEventListener('scroll', updateRail, { passive:true });
-updateRail();
-
-function webgl(){
-  try { const c = document.createElement('canvas'); return !!c.getContext('webgl2'); } catch { return false; }
-}
-const canvas = $('#world');
-if (canvas && webgl()) {
-  try { buildWorld(); }
-  catch (err) { console.warn('[floresta] 3D indisponível:', err); fallback(); }
-} else fallback();
-
-function fallback(){
-  root.classList.add('world-off');
-  // sem a câmera, a trajetória acende conforme cada etapa aparece
-  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('lit')), { rootMargin:'0px 0px -25% 0px' });
-  $$('.trail li').forEach(li => io.observe(li));
-}
-
 /* ======================================================================= */
-function buildWorld(){
+export function buildWorld(canvas, stops){
 const LOW = coarse || innerWidth < 760 || (navigator.hardwareConcurrency || 8) <= 4;
 
 /* ---------------- ruído e aleatoriedade estável ---------------- */
