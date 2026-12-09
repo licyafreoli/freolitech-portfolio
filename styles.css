@@ -721,20 +721,3 @@ html[data-motion=off] .portrait img{transition:none}
 .lang-list button[aria-current="true"] b{color:var(--river)}
 @keyframes lang-in{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
 html[data-motion=off] .lang-list{animation:none}
-
-/* Ajustes para telas estreitas e notebooks com pouca altura. */
-.world-off .walk{height:clamp(2rem,8vh,6rem)}
-@media (max-width:600px){
-  .topbar{flex-wrap:wrap;gap:.25rem .75rem;padding:.6rem var(--gutter)}
-  .topbar nav{flex:1 1 100%;justify-content:space-between;gap:.4rem}
-  .topbar nav a[href="#sobre"]{display:inline-block}
-  .topbar nav a{min-height:44px;display:inline-flex;align-items:center}
-  .topbar nav a[href="#sobre"]{display:inline-flex}
-  .hero{padding-top:8rem}
-  section[id]{scroll-margin-top:7rem}
-  .contact .socials,.filters{flex-wrap:wrap}
-}
-@media (min-width:761px) and (max-height:740px){
-  .hero{height:auto;min-height:100svh;padding-top:6rem}
-  .walk{max-height:38vh}
-}
