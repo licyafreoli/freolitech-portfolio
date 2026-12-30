@@ -1,0 +1,256 @@
+<!doctype html>
+<!-- Modelo das páginas. {{…}} é preenchido por build.mjs; os textos data-i18n vêm de i18n.js. -->
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08192a">
+  <script>
+    (function(){var r=document.documentElement,s=null;try{s=localStorage.getItem('motion')}catch(e){}
+    var off=s?s==='off':matchMedia('(prefers-reduced-motion: reduce)').matches;
+    r.dataset.motion=off?'off':'on';if(!off)r.classList.add('js-motion');
+    if({{root}}){try{s=localStorage.getItem('lang')}catch(e){s=null}
+    if(!s){for(var l=navigator.languages||[navigator.language||''],i=0;i<l.length&&!s;i++){var c=l[i].slice(0,2).toLowerCase();if(/^(en|pt|es|de|fr|it)$/.test(c))s=c}}
+    if(/^(pt|es|de|fr|it)$/.test(s||'')){try{sessionStorage.setItem('raiz','1')}catch(e){}location.replace(s+'/'+location.search+location.hash)}}})();
+  </script>
+  {{head}}
+  <link rel="preload" href="{{serif}}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{serifItalic}}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{inter}}" as="font" type="font/woff2" crossorigin>
+  <style>{{css}}</style>
+  <link rel="icon" href="{{up}}assets/icone.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{up}}assets/icone-180.png">
+  <link rel="manifest" href="{{up}}site.webmanifest">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <!-- Mundo 3D: uma câmera percorre a mata conforme a página rola. Decorativo. -->
+  <div class="world" aria-hidden="true">
+    <picture class="world-poster">
+      <source media="(max-aspect-ratio: 1/1)" type="image/avif" srcset="{{up}}assets/cena-m.avif">
+      <source media="(max-aspect-ratio: 1/1)" srcset="{{up}}assets/cena-m.webp">
+      <source type="image/avif" srcset="{{up}}assets/cena.avif">
+      <img src="{{up}}assets/cena.webp" alt="" fetchpriority="high" decoding="async">
+    </picture>
+    <canvas id="world"></canvas>
+    <div class="world-veil"></div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Licya Oliveira, home" data-i18n-attr="aria-label:brandLabel">
+      <svg class="brand-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20C5 10 11 4 20 3c0 9-6 15-15 17Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5 20 15 9" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+      <span>Licya <em>Oliveira</em></span>
+    </a>
+    <nav aria-label="Main" data-i18n-attr="aria-label:navLabel">
+      <a href="#trabalhos" data-i18n="navWork">Work</a>
+      <a href="#sobre" data-i18n="navAbout">About</a>
+      <a href="#contato" data-i18n="navContact">Contact</a>
+      <div class="lang-menu">
+        <button class="lang" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lang-list" aria-label="Choose language" data-i18n-attr="aria-label:langLabel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3Z"/></svg><span class="lang-cur">{{code}}</span><svg class="lang-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></button>
+        <ul class="lang-list" id="lang-list" hidden>{{langs}}</ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- Parada 1 · Borda da mata -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-top">
+        <p class="eyebrow" data-i18n="heroEyebrow">Design &amp; development · Fortaleza, Brazil</p>
+        <h1 id="hero-title" class="name"><span class="name-first">Licya</span> <em class="name-last">Oliveira</em></h1>
+      </div>
+
+      <div class="hero-bottom">
+        <p class="hero-lead" data-i18n="heroLead">Visual identities, websites and content for brands that want to be remembered — from the first sketch to the last line of code.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#trabalhos" data-i18n="heroCta">See the work</a>
+          <a class="btn btn-ghost" href="#contato" data-i18n="heroCta2">Start a project</a>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#pratica">
+        <svg class="cue-mouse" viewBox="0 0 26 40" aria-hidden="true"><rect x="1.5" y="1.5" width="23" height="37" rx="11.5"/><path d="M13 9v6"/></svg>
+        <span data-i18n="cue">Scroll down and walk through the forest</span>
+        <svg class="cue-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 7 7 7 7-7"/><path d="m5 13 7 7 7-7"/></svg>
+      </a>
+    </section>
+
+    <div class="walk" aria-hidden="true"></div>
+
+    <!-- Parada 2 · Trilha de terra -->
+    <section class="manifesto" id="pratica" aria-labelledby="manifesto-title" data-leaves>
+      <h2 id="manifesto-title" class="sr-only" data-i18n="manifestoLabel">What I do</h2>
+      <p class="label" aria-hidden="true"><span class="label-dot"></span><span data-i18n="manifestoLabel">What I do</span></p>
+      <p class="manifesto-text" data-i18n="manifesto" data-split>I create visual identities, build websites and look after the content that keeps each brand alive. The same eye follows the business from the first sketch to published code — calmly, with intention and attention to detail.</p>
+      <ul class="crafts">
+        <li class="reveal">
+          <button class="craft" type="button" data-filter="identity">
+            <svg class="craft-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38C10 20 22 10 40 8c0 18-10 30-30 30Z"/><path d="M10 38 30 18"/></svg>
+            <span class="craft-n">i.</span>
+            <span class="craft-title" data-i18n="discId">Visual identity</span>
+            <span class="craft-text" data-i18n="discIdText">Wordmarks, palettes and applications that give a brand a recognizable face.</span>
+            <span class="craft-count">{{nIdentity}}</span>
+          </button>
+        </li>
+        <li class="reveal">
+          <button class="craft" type="button" data-filter="web">
+            <svg class="craft-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44V6"/><path d="M24 12l-8-4M24 12l8-4M24 20l-10-5M24 20l10-5M24 28l-12-5M24 28l12-5M24 36l-10-4M24 36l10-4"/></svg>
+            <span class="craft-n">ii.</span>
+            <span class="craft-title" data-i18n="discWeb">Websites &amp; apps</span>
+            <span class="craft-text" data-i18n="discWebText">Websites, digital catalogs and applications, designed and hand-coded.</span>
+            <span class="craft-count">{{nWeb}}</span>
+          </button>
+        </li>
+        <li class="reveal">
+          <button class="craft" type="button" data-filter="content">
+            <svg class="craft-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 16v20"/><path d="M24 19C18 9 6 9 8 19c1 6 10 6 16 4M24 19c6-10 18-10 16 0-1 6-10 6-16 4M24 25c-6 2-12 8-8 12 3 2 7-4 8-8M24 25c6 2 12 8 8 12-3 2-7-4-8-8M24 16l-4-6M24 16l4-6"/></svg>
+            <span class="craft-n">iii.</span>
+            <span class="craft-title" data-i18n="discContent">Social content</span>
+            <span class="craft-text" data-i18n="discContentText">Editorial planning, layouts and short-form video for social media.</span>
+            <span class="craft-count">{{nContent}}</span>
+          </button>
+        </li>
+      </ul>
+    </section>
+
+    <div class="walk" aria-hidden="true"></div>
+
+    <!-- Parada 3 · O rio luminoso -->
+    <section class="work" id="trabalhos" aria-labelledby="work-title">
+      <div class="work-head">
+        <div class="reveal">
+          <p class="label label-light"><span class="label-dot" aria-hidden="true"></span><span data-i18n="workLabel">Selected work</span></p>
+          <h2 id="work-title"><span data-i18n="workTitle">Brands I helped</span> <em data-i18n="workTitleEm">build.</em></h2>
+        </div>
+        <div class="work-side reveal">
+          <p data-i18n="workLead">Each brand with its own identity. Open a project to see its context, what was done and the material delivered.</p>
+          <div class="filters" role="group" aria-label="Filter projects" data-i18n-attr="aria-label:filterLabel">
+            <button type="button" data-filter="all" aria-pressed="true"><span data-i18n="fAll">All</span></button>
+            <button type="button" data-filter="identity" aria-pressed="false"><span data-i18n="fId">Identity</span></button>
+            <button type="button" data-filter="web" aria-pressed="false"><span data-i18n="fWeb">Web</span></button>
+            <button type="button" data-filter="content" aria-pressed="false"><span data-i18n="fContent">Content</span></button>
+          </div>
+        </div>
+      </div>
+      <p class="sr-only" aria-live="polite" id="filter-status">{{status}}</p>
+      <ul class="brands" id="brands">{{cards}}</ul>
+    </section>
+
+    <div class="walk" aria-hidden="true"></div>
+
+    <!-- Parada 4 · Segunda trilha -->
+    <section class="about" id="sobre" aria-labelledby="about-title" data-leaves>
+      <div class="about-grid">
+        <header class="about-lead reveal">
+          <p class="label"><span class="label-dot" aria-hidden="true"></span><span data-i18n="aboutLabel">About</span></p>
+          <h2 id="about-title"><span data-i18n="aboutTitle">Design meets</span> <em data-i18n="aboutTitleEm">development.</em></h2>
+        </header>
+        <figure class="portrait reveal">
+          <picture>
+            <source type="image/avif" srcset="{{up}}assets/licya-retrato-520.avif 520w, {{up}}assets/licya-retrato.avif 880w" sizes="(max-width: 760px) 88vw, (max-width: 1100px) 38vw, 300px">
+            <img src="{{up}}assets/licya-retrato.webp" srcset="{{up}}assets/licya-retrato-520.webp 520w, {{up}}assets/licya-retrato.webp 880w" sizes="(max-width: 760px) 88vw, (max-width: 1100px) 38vw, 300px" width="880" height="1100" loading="lazy" decoding="async" alt="" data-i18n-attr="alt:portraitAlt">
+          </picture>
+          <figcaption><b>Licya Oliveira</b><span data-i18n="portraitCap">Design &amp; development</span></figcaption>
+        </figure>
+        <div class="about-text reveal">
+          <p class="about-big" data-i18n="aboutBig">I design identities and build websites for businesses. My work often continues into the social posts and everyday materials that bring a brand to life.</p>
+          <p data-i18n="aboutText">I’m studying Systems Analysis and Development at Unichristus. Alongside independent projects, I’ve coordinated technical projects, organized content deliveries and supported cloud learning in student communities.</p>
+          <ul class="facts">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></svg><span><small data-i18n="factPlaceLabel">Based in</small><b>Fortaleza, Ceará</b></span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9 12 4l9 5-9 5Z"/><path d="M7 11.5V16c3 2 7 2 10 0v-4.5"/></svg><span><small data-i18n="factStudyLabel">Studies</small><b data-i18n="factStudy">Systems Analysis · Unichristus</b></span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20C5 10 11 4 20 3c0 9-6 15-15 17Z"/><path d="M5 20 15 9"/></svg><span><small data-i18n="factSinceLabel">Own projects</small><b data-i18n="factSince">Since 2025</b></span></li>
+          </ul>
+        </div>
+        <div class="path trail reveal">
+          <h3 data-i18n="expTitle">Experience</h3>
+          <ol>
+            <li><time data-i18n="exp1When">Since 2025</time><b data-i18n="exp1">Independent projects</b><span data-i18n="exp1Text">Web, visual identity and social media</span></li>
+            <li><time data-i18n="exp2When">Apr–Oct 2026</time><b>Amazon Web Services</b><span data-i18n="exp2Text">Campus Student Leader</span></li>
+            <li><time data-i18n="exp3When">Jan 2024–Aug 2026</time><b>Reis Marcas e Patentes</b><span data-i18n="exp3Text">Technology Supervisor</span></li>
+            <li><time data-i18n="exp4When">Jan–Apr 2026</time><b>Creative Moon</b><span data-i18n="exp4Text">Social Media</span></li>
+            <li><time>2024–2025</time><b>Infinity School</b><span data-i18n="exp5Text">Full Stack Technical Program</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <div class="walk" aria-hidden="true"></div>
+
+    <!-- Parada 5 · Clareira aberta -->
+    <section class="contact" id="contato" aria-labelledby="contact-title">
+      <div class="contact-inner reveal">
+        <p class="label label-light"><span class="label-dot" aria-hidden="true"></span><span data-i18n="contactLabel">Contact</span></p>
+        <h2 id="contact-title"><span data-i18n="contactTitle">Shall we create something</span> <em data-i18n="contactTitleEm">together?</em></h2>
+        <p class="contact-lead" data-i18n="contactLead">Have a brand, website or content project in mind? Tell me what you’re working on.</p>
+        <a class="mail" href="{{mailto}}">rossana.licyarl@gmail.com</a>
+        <div class="contact-actions">
+          <a class="btn btn-light mail-cta" href="{{mailto}}" data-i18n="contactCta">Send an email</a>
+          <button class="btn btn-outline copy" type="button" data-copy="rossana.licyarl@gmail.com"><span class="copy-state" aria-live="polite">{{copy}}</span></button>
+        </div>
+        <ul class="socials">
+          <li><a href="https://www.linkedin.com/in/licyaoliveira" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/licyafreoli" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </div>
+      <footer class="foot">
+        <span>© <span id="year">{{year}}</span> Licya Oliveira</span>
+        <span data-i18n="footer">Design &amp; development · Fortaleza, BR</span>
+        <span data-i18n="visits">This site counts visits without cookies: time, device and approximate city.</span>
+        <button class="motion-toggle" type="button" aria-pressed="false">{{motion}}</button>
+      </footer>
+    </section>
+  </main>
+
+
+  <!-- Paradas da jornada -->
+  <nav class="rail" aria-label="Journey" data-i18n-attr="aria-label:railLabel">
+    <ol>
+      <li><a href="#inicio"><i></i><span><b>01</b> <span data-i18n="rail1">Edge</span></span></a></li>
+      <li><a href="#pratica"><i></i><span><b>02</b> <span data-i18n="rail2">Trail</span></span></a></li>
+      <li><a href="#trabalhos"><i></i><span><b>03</b> <span data-i18n="rail3">River</span></span></a></li>
+      <li><a href="#sobre"><i></i><span><b>04</b> <span data-i18n="rail4">Path</span></span></a></li>
+      <li><a href="#contato"><i></i><span><b>05</b> <span data-i18n="rail5">Clearing</span></span></a></li>
+    </ol>
+  </nav>
+
+  <!-- Projeto (painel lateral) -->
+  <dialog class="sheet" id="case" aria-labelledby="case-title">
+    <div class="sheet-inner">
+      <header class="sheet-band">
+        <div class="sheet-seal"></div>
+        <div class="sheet-id">
+          <p class="sheet-kind"></p>
+          <h2 id="case-title"></h2>
+        </div>
+        <button class="sheet-close" type="button" aria-label="Close project" data-i18n-attr="aria-label:close"><span aria-hidden="true"></span></button>
+      </header>
+      <div class="sheet-body">
+        <p class="sheet-intro"></p>
+        <figure class="sheet-figure">
+          <div class="sheet-art"><picture><source type="image/avif" id="case-avif"><img alt="" id="case-img" decoding="async"></picture></div>
+          <figcaption id="case-caption"></figcaption>
+        </figure>
+        <div class="sheet-views" role="group" aria-label="" data-i18n-attr="aria-label:viewsLabel"></div>
+        <dl class="sheet-facts">
+          <div><dt data-i18n="ctxLabel"></dt><dd class="case-brief"></dd></div>
+          <div><dt data-i18n="doneLabel"></dt><dd class="case-detail"></dd></div>
+          <div><dt data-i18n="itemsLabel"></dt><dd class="case-items"></dd></div>
+          <div><dt data-i18n="paletteLabel"></dt><dd class="case-palette"></dd></div>
+        </dl>
+        <div class="sheet-links"></div>
+        <div class="case-ask"><p data-i18n="caseAsk"></p><a class="btn btn-solid case-mail" href="{{mailto}}" data-i18n="caseCta"></a></div>
+        <nav class="sheet-nav" aria-label="Other projects" data-i18n-attr="aria-label:otherProjects">
+          <button type="button" class="case-prev"><small data-i18n="prev">Previous</small><span class="case-prev-name"></span></button>
+          <button type="button" class="case-next"><small data-i18n="next">Next</small><span class="case-next-name"></span></button>
+        </nav>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="grain" aria-hidden="true"></div>
+  <canvas class="life" aria-hidden="true"></canvas>
+  <script type="application/json" id="dict">{{dict}}</script>
+  <script src="{{main}}" defer></script>
+  <link rel="prefetch" href="{{world}}" as="script" crossorigin>
+</body>
+</html>
